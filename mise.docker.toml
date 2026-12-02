@@ -13,4 +13,4 @@ use_versions_host = false
 
 [tools]
 "github:LukeMathWalker/cargo-chef" = "0.1.78"
-"github:rust-secure-code/cargo-auditable" = "0.7.7"
+"github:rust-secure-code/cargo-auditable" = "v0.7.8"
