@@ -4,7 +4,7 @@ ARG RUST_VERSION=1.100-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef
 
 # Official mise image. The release workflow verifies the mise binary against
 # signed checksums before publishing; pin the image by digest.
-FROM ghcr.io/jdx/mise:2026.11.9@sha256:9a182adba2584a6f5b29ddc1f2c7651c93694a5f829d74452b90214616baacf4 AS mise
+FROM ghcr.io/jdx/mise:2026.12.3@sha256:84ae3892bf31428dc0b825051af7da14b16b72c997bfc7cf72646764e2fe9d0b AS mise
 
 # Base layer with build tools. BoringSSL (wreq) needs cmake, and bindgen needs libclang.
 FROM rust:${RUST_VERSION} AS chef
