@@ -20,8 +20,8 @@ kind = "github:kubernetes-sigs/kind"
 helm = "github:helm/helm"
 
 [tools]
-cargo-deny = "0.20.2"
-shellcheck = "0.11.0"
+cargo-deny = "0.22.3"
+shellcheck = "0.12.0"
 kind = "0.33.0"
 
 # Helm publishes only signature assets on GitHub, not installable archives.
