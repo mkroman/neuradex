@@ -100,7 +100,7 @@ services:
     restart: "no"
 
   clickhouse:
-    image: clickhouse/clickhouse-server:26.10@sha256:acacbb071e60c13e19a2129d307a5d2abf57739b9802ae4caa217d6113fa4dc6
+    image: clickhouse/clickhouse-server:26.10@sha256:882e2bd14ce1e0b46651aac1499f3dba9fdcb27c213f9f96381605b817c859a3
     environment:
       CLICKHOUSE_DB: neuradex
       CLICKHOUSE_USER: neuradex
