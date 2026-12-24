@@ -35,6 +35,20 @@
   },
   "packageRules": [
     {
+      "description": "Keep commonly accepted first-party GitHub Actions on version tags instead of SHA digests (see https://docs.renovatebot.com/presets-helpers/#helperspingithubactiondigests and https://docs.renovatebot.com/configuration-options/#pindigests); all other actions remain SHA-pinned",
+      "matchDepTypes": [
+        "action",
+        "workflow"
+      ],
+      "matchPackageNames": [
+        "actions/**",
+        "docker/**",
+        "github/**",
+        "dependabot/**"
+      ],
+      "pinDigests": false
+    },
+    {
       "description": "Group pinned CI tool updates managed by mise",
       "matchManagers": [
         "mise"

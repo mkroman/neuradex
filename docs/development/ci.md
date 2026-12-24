@@ -130,8 +130,21 @@ project setting applies.
 | Tests | Both feature matrix jobs must pass |
 | Shell scripts | `shellcheck hack/*.sh` must pass |
 | Advisories | `cargo deny check advisories` must pass; licenses/bans/sources are not gating |
-| Workflows | Third-party actions must be SHA-pinned; zizmor audits |
+| Workflows | Third-party actions must be SHA-pinned; commonly accepted first-party actions stay tag-pinned; zizmor audits |
 | Branch protection | `ci-success` is the required check |
+
+Renovate's `config:best-practices` preset extends
+[`helpers:pinGitHubActionDigests`](https://docs.renovatebot.com/presets-helpers/#helperspingithubactiondigests),
+which sets [`pinDigests: true`](https://docs.renovatebot.com/configuration-options/#pindigests)
+for all GitHub Actions. `renovate.json` overrides that for the commonly accepted
+first-party publishers `actions/**`, `docker/**`, `github/**`, and `dependabot/**`
+using [Renovate's glob matching](https://docs.renovatebot.com/string-pattern-matching/),
+so those actions stay on readable version tags. Every other action remains SHA-pinned
+with a `# vX.Y.Z` version comment so Renovate can update its digest
+([GitHub Actions manager docs](https://docs.renovatebot.com/modules/manager/github-actions/#digest-pinning-and-updating)).
+`.github/zizmor.yaml` grants the same namespaces `ref-pin` under
+[`unpinned-uses`](https://docs.zizmor.sh/audits/#unpinned-uses-configuration);
+keep the two lists in sync when adding a publisher.
 
 ## Code style
 
@@ -184,4 +197,4 @@ module layout.
 | Kind Deployment | Image/chart/smoke failure | Reproduce with the commands in `deployment-test.yaml` |
 | Chart Lint | Missing `kagiSessionToken` or `existingSecret` | Pass `--set kagiSessionToken=ci-dummy` |
 | Cargo Deny | New advisory | Update the dependency or document an exception in `deny.toml` |
-| Zizmor | Unpinned action or unsafe workflow | Pin to a SHA and fix the finding |
+| Zizmor | Unpinned action or unsafe workflow | Pin to a SHA, or add a commonly accepted publisher to `.github/zizmor.yaml` and `renovate.json` together |

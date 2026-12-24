@@ -2,5 +2,9 @@ rules:
   unpinned-uses:
     config:
       policies:
-        # First-party actions are tag-pinned; Renovate digest-pins them.
+        # Commonly accepted first-party actions are tag-pinned; Renovate does not digest-pin them.
+        # Keep this list in sync with renovate.json (see https://docs.zizmor.sh/audits/#unpinned-uses-configuration).
         actions/*: ref-pin
+        docker/*: ref-pin
+        github/*: ref-pin
+        dependabot/*: ref-pin
