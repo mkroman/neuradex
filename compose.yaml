@@ -141,7 +141,7 @@ services:
   # Optional local ingester: tails the event spool and fans out to Quickwit and ClickHouse.
   # Start with `docker compose --profile ingest up -d vector`.
   vector:
-    image: timberio/vector:0.62.0-debian@sha256:6266b1d35c844918ff1c48ea2ec4f57c2b0664c46f3e17fc2418d5dda1692068
+    image: timberio/vector:0.64.0-debian@sha256:7082f74b3b403057f75fdde4233a61e91c665b3c94106cd1792b86c2a5042a63
     profiles:
       - ingest
     depends_on:
