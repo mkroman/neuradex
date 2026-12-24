@@ -91,7 +91,7 @@ jobs:
     env:
       IMAGE: ghcr.io/mkroman/neuradex:ci
       # renovate: datasource=docker depName=curlimages/curl
-      CURL_IMAGE: curlimages/curl:8.23.0
+      CURL_IMAGE: curlimages/curl:8.24.0
     permissions:
       contents: read
       # The registry build cache lives in GHCR; only main logs in and writes it.
