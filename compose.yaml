@@ -62,7 +62,7 @@ services:
   minio:
     # Chainguard's public image tracks upstream MinIO and avoids the anonymous quay.io 401.
     # The server image includes `mc`, so the healthcheck does not need curl.
-    image: cgr.dev/chainguard/minio:latest
+    image: cgr.dev/chainguard/minio:latest@sha256:474964d16792c39330e2c0abbf52ed515c3e4ac0fcdec977705ee1eae4e63e60
     # The Chainguard image runs as nonroot, but Docker creates named volumes root-owned.
     # This is a local-only stack with public credentials; run MinIO as root for the volume.
     user: "0"
@@ -86,7 +86,7 @@ services:
   # One-shot bucket creation. `--ignore-existing` makes it idempotent. The client image is
   # distroless: use the default `mc` entrypoint and the MC_HOST_* alias instead of a shell.
   minio-init:
-    image: cgr.dev/chainguard/minio-client:latest
+    image: cgr.dev/chainguard/minio-client:latest@sha256:39d3d6910f9c1c303113cdd2c8e2f51143df84f91d05ed812628ec18324d54b4
     depends_on:
       minio:
         condition: service_healthy
